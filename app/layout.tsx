@@ -26,6 +26,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#fbf6ee",
+  // Serve per leggere env(safe-area-inset-bottom) nella barra in basso su iPhone
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

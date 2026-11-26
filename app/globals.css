@@ -187,6 +187,15 @@ a:hover .pencil-strip {
   box-shadow: 0 14px 30px -12px rgb(43 40 38 / 0.35);
 }
 
+/* Carosello mobile: si scorre col dito senza barra di scorrimento visibile */
+.no-scrollbar {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 :focus-visible {
   outline: 3px solid var(--teal-ink);
   outline-offset: 3px;
