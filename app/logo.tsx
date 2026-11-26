@@ -36,6 +36,28 @@ export function PencilMark({ className = "" }: { className?: string }) {
   );
 }
 
+// La matita verticale accanto alla foto della hero: corpo a sei strisce
+// (come nel logo) e punta di legno con la grafite rivolta in basso.
+export function PencilVertical({ className = "" }: { className?: string }) {
+  return (
+    <div aria-hidden="true" className={`pencil-v flex flex-col ${className}`}>
+      <div
+        className="stripes anim-draw-y flex-1 rounded-t-[3px] shadow-[2px_3px_8px_-3px_rgb(43_40_38/0.35)]"
+        style={{ "--d": "450ms" } as React.CSSProperties}
+      />
+      <svg
+        viewBox="0 0 20 26"
+        className="anim-rise block h-auto w-full shrink-0"
+        style={{ "--d": "1250ms" } as React.CSSProperties}
+      >
+        <polygon points="0,0 20,0 10,26" fill="#f6dfb8" />
+        <polygon points="10,0 20,0 10,26" fill="#ecca95" />
+        <polygon points="6.5,17 13.5,17 10,26" fill="#3a3a3a" />
+      </svg>
+    </div>
+  );
+}
+
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>

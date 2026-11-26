@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Logo } from "./logo";
+import { Logo, PencilVertical } from "./logo";
 import { counterServices, gallery, hours, prints, reviews, schoolSteps, shop } from "./content";
 
 function WhatsAppButton({ href = shop.whatsappHref, children, className = "" }: { href?: string; children: React.ReactNode; className?: string }) {
@@ -94,8 +94,8 @@ export default function Home() {
             </a>
           </div>
 
-          <figure style={d(150)} className="anim-rise relative">
-            <div aria-hidden="true" style={d(500)} className="stripes-v anim-draw-y absolute -left-2 top-6 bottom-6 w-2 rounded-l-sm md:-left-3 md:w-3" />
+          <figure style={d(150)} className="anim-rise group relative">
+            <PencilVertical className="absolute -left-2.5 top-10 bottom-0.5 z-10 w-5 md:-left-3.5 md:w-7" />
             <Image
               src="/foto/vetrina.webp"
               alt="La vetrina del Matitone in via Postcastello 8: due ingressi in pietra chiara, dentro scaffali pieni di colore sotto un soffitto a doghe di legno"
@@ -105,7 +105,7 @@ export default function Home() {
               sizes="(min-width: 768px) 42vw, 100vw"
               className="aspect-[4/5] w-full rounded-2xl object-cover md:aspect-[3/4]"
             />
-            <figcaption className="mt-2 text-sm text-muted">La vetrina, a due passi dalla stazione.</figcaption>
+            <figcaption className="mt-2 pl-6 text-sm text-muted md:pl-7">La vetrina, a due passi dalla stazione.</figcaption>
           </figure>
         </section>
 
