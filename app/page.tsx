@@ -16,10 +16,18 @@ function WhatsAppButton({ href = shop.whatsappHref, children, className = "" }: 
   );
 }
 
+// Ritardo dell'animazione in ms, letto dal CSS come --d
+const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
+
 function SectionLabel({ color, children }: { color: string; children: React.ReactNode }) {
   return (
-    <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.14em] text-muted">
-      <span aria-hidden="true" className="h-1.5 w-8 rounded-full" style={{ background: color }} />
+    <p data-reveal className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.14em] text-muted">
+      <span
+        aria-hidden="true"
+        data-reveal="draw"
+        className="h-1.5 w-8 rounded-full"
+        style={{ background: color, "--d": "250ms" } as React.CSSProperties}
+      />
       {children}
     </p>
   );
@@ -48,23 +56,23 @@ export default function Home() {
             WhatsApp
           </a>
         </div>
-        <div aria-hidden="true" className="stripes h-1" />
+        <div aria-hidden="true" className="stripes anim-draw-x h-1" />
       </header>
 
       <main id="inizio">
         {/* HERO */}
         <section className="mx-auto grid max-w-6xl gap-8 px-4 pb-14 pt-8 sm:px-6 md:grid-cols-[1.1fr_0.9fr] md:items-center md:gap-12 md:pt-16 md:pb-20">
           <div>
-            <p className="text-[15px] text-muted">
+            <p className="anim-rise text-[15px] text-muted">
               Cartoleria in {shop.address}, Gallarate
             </p>
-            <h1 className="mt-3 font-display text-[2.35rem] leading-[1.08] tracking-tight text-balance sm:text-5xl md:text-6xl">
+            <h1 style={d(90)} className="anim-rise mt-3 font-display text-[2.35rem] leading-[1.08] tracking-tight text-balance sm:text-5xl md:text-6xl">
               Porti l&rsquo;elenco della maestra. <span className="text-teal-ink">Al resto pensa Daniela.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
+            <p style={d(180)} className="anim-rise mt-5 max-w-xl text-lg leading-relaxed text-muted">
               Libri di scuola prenotati, materiale pronto da ritirare, idee regalo che non trovi altrove e stampe su misura per le tue feste.
             </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <div style={d(270)} className="anim-rise mt-7 flex flex-col gap-3 sm:flex-row">
               <WhatsAppButton>Scrivici su WhatsApp</WhatsAppButton>
               <a
                 href={shop.phoneHref}
@@ -77,7 +85,8 @@ export default function Home() {
               href={shop.mapsHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 text-[15px] text-muted underline-offset-4 hover:underline"
+              style={d(360)}
+              className="anim-rise mt-6 inline-flex items-center gap-2 text-[15px] text-muted underline-offset-4 hover:underline"
             >
               <span className="font-semibold text-ink">{shop.rating} su Google</span>
               <span aria-hidden="true">·</span>
@@ -85,8 +94,8 @@ export default function Home() {
             </a>
           </div>
 
-          <figure className="relative">
-            <div aria-hidden="true" className="stripes-v absolute -left-2 top-6 bottom-6 w-2 rounded-l-sm md:-left-3 md:w-3" />
+          <figure style={d(150)} className="anim-rise relative">
+            <div aria-hidden="true" style={d(500)} className="stripes-v anim-draw-y absolute -left-2 top-6 bottom-6 w-2 rounded-l-sm md:-left-3 md:w-3" />
             <Image
               src="/foto/vetrina.webp"
               alt="La vetrina del Matitone in via Postcastello 8: due ingressi in pietra chiara, dentro scaffali pieni di colore sotto un soffitto a doghe di legno"
@@ -104,16 +113,22 @@ export default function Home() {
         <section id="scuola" className="border-y border-line bg-paper-2">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
             <SectionLabel color="var(--c-teal)">Scuola</SectionLabel>
-            <h2 className="mt-4 max-w-3xl font-display text-3xl leading-tight tracking-tight text-balance sm:text-4xl md:text-5xl">
+            <h2 data-reveal style={d(80)} className="mt-4 max-w-3xl font-display text-3xl leading-tight tracking-tight text-balance sm:text-4xl md:text-5xl">
               Libri e corredo, pronti da ritirare.
             </h2>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+            <p data-reveal style={d(160)} className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
               Il servizio che i genitori ci lodano di più: niente giri per tre negozi, niente pezzi dimenticati.
             </p>
 
             <ol className="mt-10 grid gap-8 md:grid-cols-3 md:gap-6">
               {schoolSteps.map((step, i) => (
-                <li key={step.title} className="border-t-2 border-teal pt-5">
+                <li key={step.title} data-reveal style={d(i * 140)} className="relative pt-5">
+                  <span
+                    aria-hidden="true"
+                    data-reveal="draw"
+                    style={d(i * 140 + 200)}
+                    className="absolute inset-x-0 top-0 h-0.5 bg-teal"
+                  />
                   <span className="font-display text-4xl text-teal-ink">{i + 1}</span>
                   <h3 className="mt-2 text-xl font-semibold">{step.title}</h3>
                   <p className="mt-2 leading-relaxed text-muted">{step.text}</p>
@@ -122,7 +137,7 @@ export default function Home() {
             </ol>
 
             <div className="mt-12 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
-              <blockquote className="max-w-2xl">
+              <blockquote data-reveal className="max-w-2xl">
                 <p className="font-display text-xl leading-snug sm:text-2xl">
                   &ldquo;{reviews[1].text}&rdquo;
                 </p>
@@ -139,10 +154,10 @@ export default function Home() {
         <section id="cosa-trovi" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
           <SectionLabel color="var(--c-pink)">Cosa trovi</SectionLabel>
           <div className="mt-4 grid gap-4 md:grid-cols-2 md:items-end">
-            <h2 className="font-display text-3xl leading-tight tracking-tight text-balance sm:text-4xl md:text-5xl">
+            <h2 data-reveal style={d(80)} className="font-display text-3xl leading-tight tracking-tight text-balance sm:text-4xl md:text-5xl">
               Un angolo pieno di colore, creatività e sorprese.
             </h2>
-            <p className="text-lg leading-relaxed text-muted md:pb-2">
+            <p data-reveal style={d(160)} className="text-lg leading-relaxed text-muted md:pb-2">
               Dalla matita per la prima elementare al regalo per chi ha già tutto. Gli ultimi arrivi li vedi prima su{" "}
               <a href={shop.instagramHref} target="_blank" rel="noopener noreferrer" className="font-semibold text-pink-ink underline underline-offset-4">
                 Instagram
@@ -152,8 +167,8 @@ export default function Home() {
           </div>
 
           <ul className="mt-10 columns-1 gap-4 sm:columns-2 lg:columns-3 [&>li]:mb-4">
-            {gallery.map((g) => (
-              <li key={g.src} className="break-inside-avoid">
+            {gallery.map((g, i) => (
+              <li key={g.src} data-reveal="photo" style={d((i % 3) * 120)} className="break-inside-avoid">
                 <figure>
                   <Image
                     src={g.src}
@@ -161,7 +176,7 @@ export default function Home() {
                     width={g.w}
                     height={g.h}
                     sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
-                    className="w-full rounded-xl"
+                    className="paper-lift w-full rounded-xl"
                   />
                   <figcaption className="mt-2 flex items-start gap-2 text-[15px] leading-snug">
                     <span aria-hidden="true" className="mt-1.5 h-1.5 w-5 shrink-0 rounded-full" style={{ background: g.accent }} />
@@ -176,14 +191,14 @@ export default function Home() {
         {/* STAMPE */}
         <section id="stampe" className="border-y border-line bg-paper-2">
           <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 md:gap-14 md:py-24">
-            <div className="grid grid-cols-2 gap-3 self-start">
+            <div data-reveal="photo" className="grid grid-cols-2 gap-3 self-start">
               <Image
                 src="/foto/partecipazione-comunione.webp"
                 alt="Partecipazione per la Prima Comunione di Carolina con fiori ad acquerello, accanto a una busta bordeaux"
                 width={1050}
                 height={1400}
                 sizes="(min-width: 768px) 22vw, 50vw"
-                className="aspect-[3/4] w-full rounded-xl object-cover"
+                className="paper-lift aspect-[3/4] w-full rounded-xl object-cover"
               />
               <Image
                 src="/foto/stampe-nascita.webp"
@@ -191,20 +206,20 @@ export default function Home() {
                 width={1050}
                 height={1400}
                 sizes="(min-width: 768px) 22vw, 50vw"
-                className="mt-8 aspect-[3/4] w-full rounded-xl object-cover"
+                className="paper-lift mt-8 aspect-[3/4] w-full rounded-xl object-cover"
               />
             </div>
             <div>
               <SectionLabel color="var(--c-violet)">Stampe su misura</SectionLabel>
-              <h2 className="mt-4 font-display text-3xl leading-tight tracking-tight text-balance sm:text-4xl">
+              <h2 data-reveal style={d(80)} className="mt-4 font-display text-3xl leading-tight tracking-tight text-balance sm:text-4xl">
                 Una nascita, una comunione, una festa: la carta giusta per dirlo.
               </h2>
               <p className="mt-4 text-lg leading-relaxed text-muted">
                 Scegli lo stile, mandaci nomi e date: prepariamo noi inviti e bigliettini coordinati.
               </p>
               <ul className="mt-6 flex flex-wrap gap-2">
-                {prints.map((p) => (
-                  <li key={p} className="rounded-full border border-violet/50 bg-paper px-4 py-1.5 text-[15px] text-violet-ink">
+                {prints.map((p, i) => (
+                  <li key={p} data-reveal style={d(i * 70)} className="rounded-full border border-violet/50 bg-paper px-4 py-1.5 text-[15px] text-violet-ink">
                     {p}
                   </li>
                 ))}
@@ -224,15 +239,15 @@ export default function Home() {
         {/* RECENSIONI */}
         <section aria-labelledby="recensioni" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
           <SectionLabel color="var(--c-green)">Dicono di noi</SectionLabel>
-          <h2 id="recensioni" className="mt-4 font-display text-3xl leading-tight tracking-tight sm:text-4xl md:text-5xl">
+          <h2 id="recensioni" data-reveal style={d(80)} className="mt-4 font-display text-3xl leading-tight tracking-tight sm:text-4xl md:text-5xl">
             {shop.rating} su Google, da {shop.reviewCount} clienti.
           </h2>
           <div className="mt-10 grid gap-10 md:grid-cols-[1.3fr_1fr] md:gap-14">
-            <blockquote className="border-l-4 pl-5" style={{ borderColor: reviews[0].accent }}>
+            <blockquote data-reveal className="border-l-4 pl-5" style={{ borderColor: reviews[0].accent }}>
               <p className="font-display text-2xl leading-snug sm:text-3xl">&ldquo;{reviews[0].text}&rdquo;</p>
               <footer className="mt-4 text-[15px] text-muted">{reviews[0].author}, recensione su Google</footer>
             </blockquote>
-            <blockquote className="self-end border-l-4 pl-5" style={{ borderColor: reviews[2].accent }}>
+            <blockquote data-reveal className="self-end border-l-4 pl-5" style={{ borderColor: reviews[2].accent, "--d": "180ms" } as React.CSSProperties}>
               <p className="text-lg leading-relaxed">&ldquo;{reviews[2].text}&rdquo;</p>
               <footer className="mt-3 text-[15px] text-muted">{reviews[2].author}, recensione su Google</footer>
             </blockquote>
@@ -249,7 +264,7 @@ export default function Home() {
 
         {/* CHI SIAMO */}
         <section className="bg-ink text-paper">
-          <div aria-hidden="true" className="stripes h-1.5" />
+          <div aria-hidden="true" data-reveal="draw" className="stripes h-1.5" />
           <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-[0.8fr_1.2fr] md:items-center md:gap-14 md:py-20">
             <Image
               src="/foto/quaderni.webp"
@@ -261,7 +276,7 @@ export default function Home() {
             />
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.14em] text-paper/70">Prima Tecnolibro&amp;oltre</p>
-              <h2 className="mt-4 font-display text-3xl leading-tight tracking-tight text-balance sm:text-4xl">
+              <h2 data-reveal style={d(80)} className="mt-4 font-display text-3xl leading-tight tracking-tight text-balance sm:text-4xl">
                 Siamo sempre noi, con qualche novità.
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-paper/85">
@@ -274,7 +289,7 @@ export default function Home() {
         {/* VIENI A TROVARCI */}
         <section id="vieni" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
           <SectionLabel color="var(--c-orange)">Vieni a trovarci</SectionLabel>
-          <h2 className="mt-4 font-display text-3xl leading-tight tracking-tight sm:text-4xl md:text-5xl">
+          <h2 data-reveal style={d(80)} className="mt-4 font-display text-3xl leading-tight tracking-tight sm:text-4xl md:text-5xl">
             {shop.address}, Gallarate.
           </h2>
           <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-14">
@@ -347,7 +362,7 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-line bg-paper-2">
-        <div aria-hidden="true" className="stripes h-1" />
+        <div aria-hidden="true" data-reveal="draw" className="stripes h-1" />
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
             <span className="font-semibold text-ink">Il Matitone</span> · {shop.address}, {shop.city}

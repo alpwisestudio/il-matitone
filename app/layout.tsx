@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Fraunces } from "next/font/google";
+import Script from "next/script";
+import { RevealObserver } from "./reveal";
 import "./globals.css";
 
 // Serif morbido e caldo per i titoli, sans leggibile per il resto
@@ -28,8 +30,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="it" className={`${fraunces.variable} ${figtree.variable} antialiased`}>
-      <body className="font-sans">{children}</body>
+    <html lang="it" suppressHydrationWarning className={`${fraunces.variable} ${figtree.variable} antialiased`}>
+      <body className="font-sans">
+        {/* Le animazioni allo scroll partono solo se il JS è attivo */}
+        <Script id="js-flag" strategy="beforeInteractive">
+          {"document.documentElement.classList.add('js')"}
+        </Script>
+        {children}
+        <RevealObserver />
+      </body>
     </html>
   );
 }

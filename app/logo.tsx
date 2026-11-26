@@ -15,10 +15,22 @@ export function PencilMark({ className = "" }: { className?: string }) {
     <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
       <g transform="rotate(35 50 50) translate(2 27)">
         {strips.map((s, i) => (
-          <rect key={s.color} x={s.x} y={i * 8} width={70 - s.x} height={6} rx={0.6} fill={s.color} />
+          <rect
+            key={s.color}
+            className="pencil-strip"
+            style={{ "--i": i } as React.CSSProperties}
+            x={s.x}
+            y={i * 8}
+            width={70 - s.x}
+            height={6}
+            rx={0.6}
+            fill={s.color}
+          />
         ))}
-        <polygon points="70,-1 70,47 96,23" fill="#f6dfb8" />
-        <polygon points="88,18.8 88,27.2 96,23" fill="#3a3a3a" />
+        <g className="pencil-tip">
+          <polygon points="70,-1 70,47 96,23" fill="#f6dfb8" />
+          <polygon points="88,18.8 88,27.2 96,23" fill="#3a3a3a" />
+        </g>
       </g>
     </svg>
   );
