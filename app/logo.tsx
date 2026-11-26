@@ -62,7 +62,7 @@ export function Logo({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>
       <PencilMark className="h-10 w-10 shrink-0" />
-      <span className="font-display text-xl leading-none tracking-[0.06em] text-ink [font-variant-caps:small-caps]">
+      <span className="whitespace-nowrap font-display text-xl leading-none tracking-[0.06em] text-ink [font-variant-caps:small-caps]">
         Il Matitone
       </span>
     </span>

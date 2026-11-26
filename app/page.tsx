@@ -37,8 +37,9 @@ export default function Home() {
   return (
     <>
       <header className="sticky top-0 z-30 border-b border-line/70 bg-paper/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
-          <a href="#inizio" aria-label="Il Matitone, torna all'inizio">
+        {/* Tre colonne: logo e bottone ai lati con lo stesso spazio, menu al centro esatto */}
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 md:grid md:grid-cols-[1fr_auto_1fr]">
+          <a href="#inizio" aria-label="Il Matitone, torna all'inizio" className="justify-self-start">
             <Logo />
           </a>
           <nav aria-label="Sezioni" className="hidden items-center gap-6 text-[15px] text-muted md:flex">
@@ -51,7 +52,7 @@ export default function Home() {
             href={shop.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-wa px-4 py-2 text-sm font-semibold text-white hover:bg-wa-hover"
+            className="shrink-0 justify-self-end rounded-full md:col-start-3 bg-wa px-4 py-2 text-sm font-semibold text-white hover:bg-wa-hover"
           >
             WhatsApp
           </a>
