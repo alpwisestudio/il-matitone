@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+/* Palette presa dal logo del Matitone: le sei strisce della matita,
+   la punta di legno e la grafite. I colori delle strisce sono solo accenti:
+   il testo resta sempre grafite su carta, per il contrasto. */
+:root {
+  --paper: #fbf6ee;
+  --paper-2: #f4ecdf; /* punta di legno, più chiara */
+  --line: #e2d7c6;
+  --ink: #2b2826; /* grafite */
+  --muted: #5e5852;
+
+  --c-yellow: #f2be62;
+  --c-orange: #ea984e;
+  --c-pink: #e3629a;
+  --c-teal: #4bb4bb;
+  --c-green: #96bd38;
+  --c-violet: #8e5c9c;
+
+  /* varianti scure per testo su carta (contrasto >= 4.5:1) */
+  --teal-ink: #1d6a70;
+  --pink-ink: #a8306a;
+  --violet-ink: #6d3f7c;
+  --wa: #1d7a45;
+  --wa-hover: #16613a;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-yellow: var(--c-yellow);
+  --color-orange: var(--c-orange);
+  --color-pink: var(--c-pink);
+  --color-teal: var(--c-teal);
+  --color-green: var(--c-green);
+  --color-violet: var(--c-violet);
+  --color-teal-ink: var(--teal-ink);
+  --color-pink-ink: var(--pink-ink);
+  --color-violet-ink: var(--violet-ink);
+  --color-wa: var(--wa);
+  --color-wa-hover: var(--wa-hover);
+  --font-sans: var(--font-figtree);
+  --font-display: var(--font-fraunces);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* L'idea visiva unica: le strisce della matita. */
+.stripes {
+  background: linear-gradient(
+    to right,
+    var(--c-yellow) 0 16.66%,
+    var(--c-orange) 16.66% 33.33%,
+    var(--c-pink) 33.33% 50%,
+    var(--c-teal) 50% 66.66%,
+    var(--c-green) 66.66% 83.33%,
+    var(--c-violet) 83.33% 100%
+  );
+}
+
+.stripes-v {
+  background: linear-gradient(
+    to bottom,
+    var(--c-yellow) 0 16.66%,
+    var(--c-orange) 16.66% 33.33%,
+    var(--c-pink) 33.33% 50%,
+    var(--c-teal) 50% 66.66%,
+    var(--c-green) 66.66% 83.33%,
+    var(--c-violet) 83.33% 100%
+  );
+}
+
+:focus-visible {
+  outline: 3px solid var(--teal-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
